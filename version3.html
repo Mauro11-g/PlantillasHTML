@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Las Marías - Modo Oscuro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a; 
+            color: #f0f0f0; 
+        }
+        .card-style {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+            border-radius: 1rem;
+            background-color: #2c2c2c; 
+        }
+        .bg-primary-sky {
+            background-color: #0ea5e9; 
+        }
+        .slide {
+            display: none;
+        }
+        .view-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header class="bg-primary-sky text-black p-4 shadow-xl sticky top-0 z-10">
+        <div class="flex flex-col items-center justify-center h-16">
+            
+            <h1 class="text-3xl font-extrabold tracking-tight uppercase">
+                HOTEL LAS MARÍAS
+            </h1>
+            <p class="text-sm font-light opacity-90 mt-1 text-white">Usuario de la App | ¡Bienvenido!</p>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto p-4 sm:p-6">
+
+        <div id="home-view" class="view-section">
+            <div class="relative w-full h-48 sm:h-64 mb-6 overflow-hidden card-style">
+                
+                
+                <div id="carousel-container" class="w-full h-full">
+                    
+                    
+                    <div class="slide absolute top-0 left-0 w-full h-full">
+                        <img 
+                            src="http://mariashotel.com.ar/wp-content/gallery/galeria-de-fotos/WhatsApp-Image-2024-08-16-at-17.33.04.jpeg" 
+                            alt="Piscina del hotel" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xl font-semibold">
+                                Relájate en nuestra piscina
+                            </p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="slide absolute top-0 left-0 w-full h-full">
+                        <img 
+                            src="http://mariashotel.com.ar/wp-content/gallery/galeria-de-fotos/WhatsApp-Image-2024-08-21-at-20.22.51-1.jpeg" 
+                            alt="Habitaciones de lujo" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xl font-semibold">
+                                Habitaciones de confort superior
+                            </p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="slide absolute top-0 left-0 w-full h-full">
+                        <img 
+                            src="http://mariashotel.com.ar/wp-content/gallery/galeria-de-fotos/WhatsApp-Image-2024-08-21-at-20.22.38.jpeg" 
+                            alt="Restaurante del hotel" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                            <p class="text-white text-xl font-semibold">
+                                Disfruta de la mejor gastronomía
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <button onclick="changeSlide(-1)" class="absolute top-1/2 left-3 transform -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full transition duration-300 z-20">
+                    
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button onclick="changeSlide(1)" class="absolute top-1/2 right-3 transform -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2 rounded-full transition duration-300 z-20">
+                    
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                
+                <div id="dots-container" class="absolute bottom-3 left-0 right-0 flex justify-center space-x-2 z-20">
+                    
+                </div>
+            </div>
+            
+            <section id="services-summary-view" class="p-6 card-style border-l-4 border-primary-sky">
+                <h2 class="text-xl font-bold mb-3 text-white">Tu Próxima Visita</h2>
+                <p class="text-gray-400 text-sm mb-4">
+                    Explora nuestras habitaciones disponibles y comienza a planificar tu escapada perfecta.
+                </p>
+                <button onclick="showView('reservation-view', this)" class="inline-block w-full text-center bg-primary-sky text-white py-3 px-6 rounded-lg font-bold hover:bg-sky-700 transition duration-300">
+                    ¡Reservar Ahora!
+                </button>
+            </section>
+        </div>
+
+
+        
+        <nav class="my-6">
+            <div class="grid grid-cols-3 gap-4">
+                
+                
+                <button onclick="showView('reservation-view', this)" class="nav-button flex flex-col items-center justify-center p-3 sm:p-5 text-sky-400 hover:text-white transition duration-300 card-style font-medium text-center border-b-4 border-sky-600 hover:border-sky-400">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span class="text-xs sm:text-sm">Reservas</span>
+                </button>
+
+                
+                <button onclick="showView('services-view', this)" class="nav-button flex flex-col items-center justify-center p-3 sm:p-5 text-yellow-400 hover:text-white transition duration-300 card-style font-medium text-center border-b-4 border-yellow-600 hover:border-yellow-400">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    <span class="text-xs sm:text-sm">Servicios</span>
+                </button>
+
+                
+                <button onclick="showView('location-view', this)" class="nav-button flex flex-col items-center justify-center p-3 sm:p-5 text-green-400 hover:text-white transition duration-300 card-style font-medium text-center border-b-4 border-green-600 hover:border-green-400">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span class="text-xs sm:text-sm">Ubicación</span>
+                </button>
+            </div>
+        </nav>
+
+
+        
+        <section id="reservation-view" class="view-section p-6 card-style border-l-4 border-sky-400">
+            <h2 class="text-2xl font-bold mb-4 text-sky-400">Reservar Ahora</h2>
+            <form onsubmit="alert('Reserva enviada.'); showView('home-view', document.querySelector('#home-button')); return false;" class="space-y-4">
+                <div>
+                    <label for="check-in" class="block text-sm font-medium text-gray-300">Llegada (Check-in)</label>
+                    <input type="date" id="check-in" required class="mt-1 block w-full p-2 rounded-lg bg-gray-700 text-white border-none focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <div>
+                    <label for="check-out" class="block text-sm font-medium text-gray-300">Salida (Check-out)</label>
+                    <input type="date" id="check-out" required class="mt-1 block w-full p-2 rounded-lg bg-gray-700 text-white border-none focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <div>
+                    <label for="guests" class="block text-sm font-medium text-gray-300">Huéspedes</label>
+                    <input type="number" id="guests" min="1" value="1" required class="mt-1 block w-full p-2 rounded-lg bg-gray-700 text-white border-none focus:ring-sky-500 focus:border-sky-500">
+                </div>
+                <button type="submit" class="w-full bg-primary-sky text-white py-3 rounded-lg font-bold hover:bg-sky-700 transition duration-300 shadow-lg">
+                    Buscar Disponibilidad
+                </button>
+            </form>
+        </section>
+
+        
+        <section id="services-view" class="view-section p-6 card-style border-l-4 border-yellow-400">
+            <h2 class="text-2xl font-bold mb-4 text-yellow-400">Servicios Destacados</h2>
+            <ul class="space-y-3 text-gray-300">
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-3 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z"></path></svg>
+                    Piscina climatizada y solárium
+                </li>
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-3 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M12 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM5 7a1 1 0 00-1 1v2a1 1 0 102 0V8a1 1 0 00-1-1zM15 7a1 1 0 00-1 1v2a1 1 0 102 0V8a1 1 0 00-1-1zM4 14a1 1 0 00-1 1v2a1 1 0 102 0v-2a1 1 0 00-1-1zM16 14a1 1 0 00-1 1v2a1 1 0 102 0v-2a1 1 0 00-1-1zM7 17a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM13 17a1 1 0 00-1 1v1a1 1 0 102 0v-1a1 1 0 00-1-1zM10 6a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    Restaurante con desayuno buffet
+                </li>
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-3 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.707 1.707l3 3a1 1 0 001.414-1.414l-3-3A1 1 0 0010 7z" clip-rule="evenodd"></path></svg>
+                    Wi-Fi de alta velocidad gratuito
+                </li>
+            </ul>
+        </section>
+
+        
+        <section id="location-view" class="view-section p-6 card-style border-l-4 border-green-400">
+            <h2 class="text-2xl font-bold mb-4 text-green-400">Nuestra Ubicación</h2>
+            <div class="space-y-4">
+                <p class="text-gray-300">
+                    <span class="font-bold text-white">Dirección:</span> Av. Belgrano 1231, G4300 La Banda, Santiago del Estero.
+                </p>
+                <div class="h-48 rounded-lg overflow-hidden border-2 border-green-500">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28250.020279076707!2d-64.29020050042945!3d-27.740355829567218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943b53dc82ab5021%3A0xc4d16b3105bcc16!2sMaria&#39;s%20Hotel!5e0!3m2!1ses-419!2sar!4v1759876126992!5m2!1ses-419!2sar"
+                    width="600"
+                    height="450"
+                    style="border:0;"
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                <div>
+
+                <a href="https://maps.app.goo.gl/wUGSaLArUZchgaJeA" target="_blank" class="block w-full text-center bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition duration-300 shadow-lg">
+                    Ver en Google Maps
+                </a>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        let slideInterval;
+
+        function showSlide(n) {
+            clearInterval(slideInterval); 
+            
+            slides.forEach(slide => slide.style.display = 'none');
+
+            if (n >= slides.length) {
+                slideIndex = 0;
+            } else if (n < 0) {
+                slideIndex = slides.length - 1;
+            } else {
+                slideIndex = n;
+            }
+
+            slides[slideIndex].style.display = 'block';
+
+            updateDots();
+            startInterval();
+        }
+
+        function changeSlide(dir) {
+            showSlide(slideIndex + dir);
+        }
+
+        function createDots() {
+            const dotsContainer = document.getElementById('dots-container');
+            slides.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('w-3', 'h-3', 'rounded-full', 'bg-white', 'opacity-60', 'cursor-pointer', 'transition-all');
+                dot.setAttribute('data-index', index);
+                dot.onclick = () => showSlide(index);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('#dots-container span');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('opacity-100', 'bg-sky-400', 'w-4');
+                dot.classList.add('opacity-60', 'bg-white', 'w-3');
+                if (index === slideIndex) {
+                    dot.classList.add('opacity-100', 'bg-sky-400', 'w-4');
+                    dot.classList.remove('bg-white', 'w-3');
+                }
+            });
+        }
+
+        function startInterval() {
+            slideInterval = setInterval(() => {
+                showSlide(slideIndex + 1);
+            }, 4000); 
+        }
+
+        function showView(viewId) {
+            const allViews = document.querySelectorAll('.view-section');
+            allViews.forEach(view => {
+                view.style.display = 'none';
+            });
+
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.style.display = 'block';
+            }
+            
+            const homeView = document.getElementById('home-view');
+            if (viewId === 'home-view' && homeView) {
+                homeView.style.display = 'block';
+            } else if (homeView) {
+                homeView.style.display = 'none';
+            }
+        }
+
+        window.onload = function() {
+            createDots();
+            showSlide(slideIndex);
+            showView('home-view');
+        };
+
+    </script>
+</body>
+</html>
